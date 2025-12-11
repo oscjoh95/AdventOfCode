@@ -166,46 +166,29 @@ void Day9::solve2()
 
     Polygon polygon(redTiles);
 
-    // DEBUG START
-    /*Matrix<std::string> grid;
-    for (size_t i = 0; i < 20; i++)
-    {
-        std::vector<std::string> tmp;
-        for (size_t j = 0; j < 20; j++)
-        {
-            if (polygon.contains(Point(i, j)))
-                tmp.push_back("X");
-            else
-                tmp.push_back(".");
-        }
-        grid.push_back(tmp);
-    }
-
-    for (const auto& tile : redTiles)
-    {
-        grid[tile.i][tile.j] = "#";
-    }
-    printMatrix(grid);
-    return;*/
-    // DEBUG END
-
     // Validate rectangles
     int64_t largest = 0;
     for (int i = 0; i < redTiles.size() - 1; i++)
     {
         for (int j = i + 1; j < redTiles.size(); j++)
         {
-            if (validateRectangle(redTiles[i], redTiles[j], polygon))
+            auto    t1 = redTiles[i];
+            auto    t2 = redTiles[j];
+            bool    valid = true;
+            for (const auto t : redTiles)
             {
-                auto t1 = redTiles[i];
-                auto t2 = redTiles[j];
+                if (std::min(t1.i, t2.i) < t.i && t.i < std::max(t1.i, t2.i) && std::min(t1.j, t2.j) < t.j && t.j < std::max(t1.j, t2.j))
+                {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid && validateRectangle(t1, t2, polygon))
+            {
                 largest = std::max(largest, (abs(t1.i - t2.i) + 1) * (abs(t1.j - t2.j) + 1));
-                // std::cout << t1.i << " " << t1.j << " " << t2.i << " " << t2.j << std::endl; //
-                //  DEBUG
             }
         }
-        std::cout << i * redTiles.size() << "/" << redTiles.size() * redTiles.size()
-                          << std::endl;
+        std::cout << (i + 1) * redTiles.size() << "/" << redTiles.size() * redTiles.size() << std::endl;
     }
     ans   = largest;
     mAns2 = std::to_string(ans);
