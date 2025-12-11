@@ -1,0 +1,10 @@
+#pragma once
+#include "Day.h"
+class Day4 :
+    public Day
+{
+public:
+    void solve1() override;
+    void solve2() override;
+};
+
