@@ -148,8 +148,8 @@ class Day
         }
         return {-1, -1};
     }
-
-    void splitString(std::string s, std::vector<int>& v, char delimiter = ' ')
+    template<typename T>
+    void splitString(std::string s, std::vector<T>& v, char delimiter = ' ')
     {
         std::string       tmp;
         std::stringstream ss(s);
@@ -274,4 +274,112 @@ class Day
         DIR{{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
     const std::vector<std::pair<int, int>> DIAG_DIR{{1, 1}, {1, -1}, {-1, -1}, {-1, 1}};
     const std::vector<std::pair<int, int>> VERT_DIR{{0, 1}, {0, -1}, {-1, 0}, {1, 0}};
+};
+
+struct Point
+{
+    int64_t i, j;
+};
+
+struct Range
+{
+    Point p1, p2;
+
+    bool contains(Point p) const
+    {
+        if (p1.i == p2.i)  // Horizontal range
+        {
+            return p.i == p1.i && std::min(p1.j, p2.j) <= p.j && p.j <= std::max(p1.j, p2.j);
+        }
+        else if (p1.j == p2.j)  // Vertical range
+        {
+            return p.j == p1.j && std::min(p1.i, p2.i) <= p.i && p.i <= std::max(p1.i, p2.i);
+        }
+        else
+        {
+            throw std::runtime_error("Bad range");
+        }
+    }
+
+    /*
+    ...X....
+    ...|....
+    ...V....
+    .#----#.
+    ........
+    */
+    bool verticalDownLineFromPointCrosses(Point p) const
+    {
+        if (p1.j == p2.j) return false;  // Vertical range => Vertical line cannot cross
+
+        return std::min(p1.j, p2.j) < p.j && p.j <= std::max(p1.j, p2.j) && p.i < p1.i;
+    }
+};
+
+struct Polygon
+{
+    std::vector<Range> ranges;
+    Polygon(std::vector<Point> points)
+    {
+        for (int i = 0; i < points.size(); i++)
+        {
+            auto t1 = points[i];
+            auto t2 = points[(i + 1) % points.size()];
+            ranges.push_back({t1, t2});
+        }
+    }
+
+    bool contains(Point p) const
+    {
+        // Check if on perimeter
+        for (const auto& r : ranges)
+        {
+            if (r.contains(p)) return true;
+        }
+
+        // Check if inside the polygon
+        int crosses = 0;
+        for (const auto& r : ranges)
+        {
+            if (r.verticalDownLineFromPointCrosses(p)) crosses++;
+        }
+        return (crosses % 2 == 1);
+    }
+
+    // Too slow
+    bool containsRectangle(Point p1, Point p2, Point p3, Point p4) const
+    {
+        // p1->p2
+        for (int i = std::min(p1.i, p2.i); i <= std::max(p1.i, p2.i); i++)
+        {
+            for (int j = std::min(p1.j, p2.j); j <= std::max(p1.j, p2.j); j++)
+            {
+                if (!contains(Point(i, j))) return false;
+            }
+        }
+        // p2->p3
+        for (int i = std::min(p2.i, p3.i); i <= std::max(p2.i, p3.i); i++)
+        {
+            for (int j = std::min(p2.j, p3.j); j <= std::max(p2.j, p3.j); j++)
+            {
+                if (!contains(Point(i, j))) return false;
+            }
+        }
+        // p3->p4
+        for (int i = std::min(p3.i, p4.i); i <= std::max(p3.i, p4.i); i++)
+        {
+            for (int j = std::min(p3.j, p4.j); j <= std::max(p3.j, p4.j); j++)
+            {
+                if (!contains(Point(i, j))) return false;
+            }
+        }
+        // p4->p1
+        for (int i = std::min(p4.i, p1.i); i <= std::max(p4.i, p1.i); i++)
+        {
+            for (int j = std::min(p4.j, p1.j); j <= std::max(p4.j, p1.j); j++)
+            {
+                if (!contains(Point(i, j))) return false;
+            }
+        }
+    }
 };

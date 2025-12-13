@@ -1,9 +1,9 @@
-#include "day9.h"
+#include "day10.h"
 #include "iostream";
 
 int main()
 {
-    Day9 day;
+    Day10 day;
 
     day.solve1();
     day.refreshInput();
