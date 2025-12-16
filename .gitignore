@@ -1,4 +1,7 @@
 *x64*
 input.txt
 .vs
+.vscode
+target
+*.lock
 *.vcxproj.user
