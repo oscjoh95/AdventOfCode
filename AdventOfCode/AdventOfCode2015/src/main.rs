@@ -1,7 +1,7 @@
-mod day7;
+mod day25;
 mod utils;
 
 fn main() {
-    day7::run_part1();
-    day7::run_part2();
+    day25::run_part1();
+    day25::run_part2();
 }
