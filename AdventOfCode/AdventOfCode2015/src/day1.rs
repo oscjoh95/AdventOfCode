@@ -1,7 +1,7 @@
-use crate::utils;
+use utils;
 
 pub fn run_part1() {
-    for line in utils::read_day_lines(1) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 1) {
         let mut floor = 0;
         for c in line.chars() {
             if c == '(' {
@@ -15,7 +15,7 @@ pub fn run_part1() {
 }
 
 pub fn run_part2() {
-    for line in utils::read_day_lines(1) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 1) {
         let mut floor = 0;
         let mut index = 0;
 

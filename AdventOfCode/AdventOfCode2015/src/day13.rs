@@ -1,10 +1,10 @@
-use crate::utils;
 use itertools::Itertools;
 use std::cmp::max;
 use std::collections::HashMap;
+use utils;
 
 fn parse_graph(adj: &mut HashMap<String, HashMap<String, i64>>) {
-    for line in utils::read_day_lines(13) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 13) {
         match line
             .split_ascii_whitespace()
             .collect::<Vec<&str>>()

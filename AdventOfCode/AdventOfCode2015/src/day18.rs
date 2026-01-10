@@ -1,8 +1,11 @@
-use crate::utils;
+use utils;
 
 fn parse_input() -> Vec<Vec<bool>> {
     let mut grid: Vec<Vec<bool>> = vec![Vec::new(); 100]; // We know the input is 100x100
-    for (i, line) in utils::read_day_lines(18).iter().enumerate() {
+    for (i, line) in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 18)
+        .iter()
+        .enumerate()
+    {
         for c in line.chars() {
             match c {
                 '.' => grid[i].push(false),

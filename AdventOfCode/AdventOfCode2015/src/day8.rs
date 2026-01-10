@@ -1,5 +1,5 @@
-use crate::utils;
 use escape_bytes;
+use utils;
 
 fn count_printable_chars(line: &str) -> usize {
     // Replace "\"" with "\n" as the library soesn't seem to be able to handle "\""
@@ -11,7 +11,7 @@ fn count_printable_chars(line: &str) -> usize {
 
 pub fn run_part1() {
     let mut ans = 0;
-    for line in utils::read_day_lines(8) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 8) {
         ans += line.len() - count_printable_chars(&line);
     }
     println!("{}", ans);
@@ -19,7 +19,7 @@ pub fn run_part1() {
 
 pub fn run_part2() {
     let mut ans = 0;
-    for line in utils::read_day_lines(8) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 8) {
         ans += escape_bytes::escaped_len(line.replace("\"", "\"\"").as_bytes()) - line.len() + 2; // +2 to Add start and end " for each line
     }
     println!("{}", ans);

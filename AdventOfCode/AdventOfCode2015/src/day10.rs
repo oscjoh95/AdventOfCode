@@ -1,4 +1,4 @@
-use crate::utils;
+use utils;
 
 fn process(curr: &[DigitRep], next: &mut Vec<DigitRep>) -> () {
     for dig in curr {
@@ -25,7 +25,7 @@ fn process(curr: &[DigitRep], next: &mut Vec<DigitRep>) -> () {
 
 fn read_input(string_vector: &mut Vec<DigitRep>) -> () {
     // Using unwrap as we know the input is well formed
-    for c in utils::read_day_lines(10)[0].chars() {
+    for c in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 10)[0].chars() {
         if string_vector.is_empty()
             || string_vector.last().unwrap().digit != c.to_digit(10).unwrap()
         {

@@ -1,5 +1,5 @@
-use crate::utils;
 use std::cmp::max;
+use utils;
 
 struct Ingredient {
     stats: Vec<i64>, // What is this? Baking RPG?
@@ -13,7 +13,7 @@ impl Ingredient {
 
 struct Recipe<'a> {
     ratios: Vec<i64>,
-    ingredients: &'a[Ingredient],
+    ingredients: &'a [Ingredient],
 }
 
 impl Recipe<'_> {
@@ -38,7 +38,7 @@ impl Recipe<'_> {
 }
 
 fn parse_input(ingredients: &mut Vec<Ingredient>) {
-    for line in utils::read_day_lines(15) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 15) {
         let nums: Vec<i64> = line
             .split_ascii_whitespace()
             .filter_map(|w| w.trim_end_matches(",").parse().ok())

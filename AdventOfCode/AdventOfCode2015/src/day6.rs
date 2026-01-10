@@ -1,4 +1,4 @@
-use crate::utils;
+use utils;
 
 fn toggle(grid: &mut Vec<Vec<bool>>, x1: usize, x2: usize, y1: usize, y2: usize) {
     for i in x1..=x2 {
@@ -19,7 +19,7 @@ fn turn(grid: &mut Vec<Vec<bool>>, x1: usize, x2: usize, y1: usize, y2: usize, o
 pub fn run_part1() {
     let mut grid: Vec<Vec<bool>> = vec![vec![false; 1000]; 1000];
 
-    for line in utils::read_day_lines(6) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 6) {
         let tokens: Vec<&str> = line.split_ascii_whitespace().collect();
         let end: Vec<usize> = tokens[tokens.len() - 1]
             .split(',')
@@ -72,7 +72,7 @@ fn change_brightness(
 pub fn run_part2() {
     let mut grid: Vec<Vec<i32>> = vec![vec![0; 1000]; 1000];
 
-    for line in utils::read_day_lines(6) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 6) {
         // Toggle
         let tokens: Vec<&str> = line.split_ascii_whitespace().collect();
         let end: Vec<usize> = tokens[tokens.len() - 1]

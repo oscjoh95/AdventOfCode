@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::utils;
+use utils;
 
 fn get_token(wire_values: &HashMap<String, u16>, token: &str) -> (u16, bool) {
     if !token.parse::<u16>().is_err() {
@@ -75,7 +75,7 @@ static mut ANSWER_PART1: u16 = 0;
 
 pub fn run_part1() {
     let mut wire_values: HashMap<String, u16> = HashMap::new();
-    let mut operations = utils::read_day_lines(7);
+    let mut operations = utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 7);
 
     run_operations(&mut operations, &mut wire_values);
 
@@ -88,13 +88,13 @@ pub fn run_part1() {
 
 pub fn run_part2() {
     let mut wire_values: HashMap<String, u16> = HashMap::new();
-    let mut operations = utils::read_day_lines(7);
+    let mut operations = utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 7);
 
     // Parse operations and replace the initial value for "b" with the answer from part 1
     *operations
         .iter_mut()
         .find(|el| el.ends_with(" -> b"))
-        .unwrap() = format!("{} -> b", unsafe{ANSWER_PART1});
+        .unwrap() = format!("{} -> b", unsafe { ANSWER_PART1 });
 
     // Run it with the new initial value for "b"
     run_operations(&mut operations, &mut wire_values);

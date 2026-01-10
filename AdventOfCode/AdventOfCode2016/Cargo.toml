@@ -1,0 +1,9 @@
+[package]
+name = "AdventOfCode2016"
+edition = "2024"
+
+[dependencies]
+hex = "0.4.3"
+itertools = "0.14.0"
+md-5 = "0.10"
+utils = {path = "../utils"}

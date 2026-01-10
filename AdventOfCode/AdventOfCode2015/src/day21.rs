@@ -1,7 +1,7 @@
-use crate::utils;
 use itertools::Itertools;
 use std::cmp;
 use std::ops::Add;
+use utils;
 
 #[derive(Default)]
 struct Character {
@@ -67,7 +67,7 @@ struct Shop {
 fn parse_input() -> (Character, Shop) {
     let mut boss: Character = Character::default();
     let mut shop: Shop = Shop::default();
-    for line in utils::read_day_lines(21) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 21) {
         let mut parts = line.split_ascii_whitespace();
         match (parts.next(), parts.next(), parts.next(), parts.next()) {
             (Some("Hit"), Some("Points:"), Some(hp), None) => boss.hp = hp.parse().unwrap(),
@@ -210,7 +210,7 @@ pub fn run_part1() {
 }
 
 pub fn run_part2() {
-        let (boss, shop) = parse_input();
+    let (boss, shop) = parse_input();
 
     let ring_combinations: Vec<Vec<&Stats>> = (0..=2)
         .flat_map(|k| shop.rings.iter().combinations(k))

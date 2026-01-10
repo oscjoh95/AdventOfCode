@@ -1,5 +1,5 @@
-use crate::utils;
 use std::collections::HashMap;
+use utils;
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 enum SpellType {
@@ -40,7 +40,7 @@ type Key = (
 fn parse_input() -> (i32, i32) {
     let mut hp = 0;
     let mut damage = 0;
-    for line in utils::read_day_lines(22) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 22) {
         let mut parts = line.split_ascii_whitespace();
         match (parts.next(), parts.next(), parts.next(), parts.next()) {
             (Some("Hit"), Some("Points:"), Some(val), None) => hp = val.parse().unwrap(),

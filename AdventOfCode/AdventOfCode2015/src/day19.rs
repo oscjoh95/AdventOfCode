@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::{collections::HashSet, mem};
 
-use crate::utils;
+use utils;
 
 struct Replacement {
     from: Vec<u8>,
@@ -11,7 +11,7 @@ struct Replacement {
 fn parse_input() -> (Vec<Replacement>, Vec<u8>) {
     let mut replacements: Vec<Replacement> = Vec::new();
     let mut molecule: Option<Vec<u8>> = None;
-    for line in utils::read_day_lines(19) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 19) {
         let mut parts = line.split_ascii_whitespace();
         match (parts.next(), parts.next(), parts.next()) {
             (Some(from), Some("=>"), Some(to)) => replacements.push(Replacement {

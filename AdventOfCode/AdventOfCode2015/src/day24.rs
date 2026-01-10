@@ -1,10 +1,10 @@
 use std::{u128, usize};
 
-use crate::utils;
 use itertools::Itertools;
+use utils;
 
 fn parse_input() -> Vec<usize> {
-    utils::read_day_lines(24)
+    utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 24)
         .iter()
         .map(|line| line.parse().unwrap())
         .collect()

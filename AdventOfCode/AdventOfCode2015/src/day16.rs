@@ -1,4 +1,4 @@
-use crate::utils;
+use utils;
 
 /*
 Analysis from the machine:
@@ -77,7 +77,7 @@ impl Sue {
 
 fn parse_input() -> Vec<Sue> {
     let mut res: Vec<Sue> = Vec::new();
-    for line in utils::read_day_lines(16) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 16) {
         // I assume this does not lead to extra allocation/copying of data since it's a vector of string slices?
         let tokens: Vec<&str> = line.split_ascii_whitespace().collect();
         let mut sue = Sue::default();
@@ -107,7 +107,7 @@ pub fn run_part1() {
 
 // This is not a very reusable function and is therefore implemented as a free function compared to the function for part 1
 fn cmp_attributes_pt2(sue: &Sue, other: &Sue) -> bool {
-    // Not a very nice solution. There's a chance this won't give a conclusive answer. If there are any sue that has 
+    // Not a very nice solution. There's a chance this won't give a conclusive answer. If there are any sue that has
     // equal on one of the greater/less than attributes while having correct greater/less than on others it will be evaluated as
     // correct. However, as I test ran this solution and it only gave one answer I left it there. To do this correctly, the Sue struct
     // should be rewritten to allow None value for non set values and automatically pass them instead and fail for any set attributes

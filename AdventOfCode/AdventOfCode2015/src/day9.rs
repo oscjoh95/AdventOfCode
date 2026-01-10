@@ -1,8 +1,8 @@
-use crate::utils;
 use std::cmp;
+use utils;
 
 fn parse_graph(graph: &mut utils::UndirectedGraph) {
-    for line in utils::read_day_lines(9) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 9) {
         match line
             .split_ascii_whitespace()
             .collect::<Vec<&str>>()

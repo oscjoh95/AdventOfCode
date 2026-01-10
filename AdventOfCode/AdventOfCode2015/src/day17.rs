@@ -1,5 +1,5 @@
-use crate::utils;
 use itertools::Itertools;
+use utils;
 
 fn find_number_of_ways_to_fit_eggnog(
     containers: &[u16],
@@ -17,7 +17,7 @@ fn find_number_of_ways_to_fit_eggnog(
 
 pub fn run_part1() {
     // u16 to ovoid any potential overflow issues
-    let containers: Vec<u16> = utils::read_day_lines(17)
+    let containers: Vec<u16> = utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 17)
         .iter()
         .map(|x| x.parse::<u16>().unwrap())
         .collect();
@@ -28,9 +28,8 @@ pub fn run_part1() {
     println!("{}", ans);
 }
 
-pub fn run_part2() 
-{
-    let containers: Vec<u16> = utils::read_day_lines(17)
+pub fn run_part2() {
+    let containers: Vec<u16> = utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 17)
         .iter()
         .map(|x| x.parse::<u16>().unwrap())
         .collect();

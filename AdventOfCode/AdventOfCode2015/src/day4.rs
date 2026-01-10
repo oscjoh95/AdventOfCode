@@ -1,5 +1,5 @@
-use crate::utils;
 use md5::{Digest, Md5};
+use utils;
 
 fn md5_hash(inp: &str) -> String {
     let mut hasher = Md5::new();
@@ -9,7 +9,7 @@ fn md5_hash(inp: &str) -> String {
 }
 
 pub fn run_part1() {
-    for line in utils::read_day_lines(4) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 4) {
         let mut i = 0;
         loop {
             let mut inp = line.clone();
@@ -25,7 +25,7 @@ pub fn run_part1() {
 }
 
 pub fn run_part2() {
-    for line in utils::read_day_lines(4) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 4) {
         let mut i = 0;
         loop {
             let mut inp = line.clone();

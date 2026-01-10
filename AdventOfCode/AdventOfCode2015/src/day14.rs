@@ -1,5 +1,5 @@
-use crate::utils;
 use std::cmp::{max, min};
+use utils;
 
 struct Reindeer {
     speed: u64,
@@ -8,7 +8,7 @@ struct Reindeer {
 }
 
 fn parse_input(reindeers: &mut Vec<Reindeer>) {
-    for line in utils::read_day_lines(14) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 14) {
         match line
             .split_ascii_whitespace()
             .collect::<Vec<&str>>()

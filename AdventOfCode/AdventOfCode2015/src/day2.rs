@@ -1,8 +1,8 @@
-use crate::utils;
+use utils;
 
 pub fn run_part1() {
     let mut ans: i32 = 0;
-    for line in utils::read_day_lines(2) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 2) {
         let mut dimensions: Vec<i32> = line.split("x").map(|s| s.parse::<i32>().unwrap()).collect();
         dimensions.sort();
 
@@ -17,7 +17,7 @@ pub fn run_part1() {
 
 pub fn run_part2() {
     let mut ans: i32 = 0;
-    for line in utils::read_day_lines(2) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 2) {
         let mut dimensions: Vec<i32> = line.split("x").map(|s| s.parse::<i32>().unwrap()).collect();
         dimensions.sort();
 

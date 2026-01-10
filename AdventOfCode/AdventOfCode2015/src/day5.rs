@@ -1,4 +1,4 @@
-use crate::utils;
+use utils;
 
 fn has_double_letter(word: &str) -> bool {
     for i in 1..word.len() {
@@ -28,7 +28,7 @@ fn check_substrings(word: &str) -> bool {
 
 pub fn run_part1() {
     let mut count = 0;
-    for line in utils::read_day_lines(5) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 5) {
         if has_double_letter(&line) && count_vowels(&line) >= 3 && check_substrings(&line) {
             count += 1;
         }
@@ -60,7 +60,7 @@ fn check_repeating_letter(word: &str) -> bool {
 
 pub fn run_part2() {
     let mut count = 0;
-    for line in utils::read_day_lines(5) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 5) {
         if check_matching_seq(&line) && check_repeating_letter(&line) {
             count += 1;
         }

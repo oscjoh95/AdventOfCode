@@ -1,4 +1,4 @@
-use crate::utils;
+use utils;
 
 #[derive(Debug)]
 enum Instruction {
@@ -77,7 +77,7 @@ fn get_register(reg: &str) -> usize {
 
 fn parse_input() -> Vec<Instruction> {
     let mut instructions = Vec::new();
-    for line in utils::read_day_lines(23) {
+    for line in utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 23) {
         let mut parts = line.split_ascii_whitespace();
         match (parts.next(), parts.next(), parts.next()) {
             (Some("hlf"), Some(reg), None) => {

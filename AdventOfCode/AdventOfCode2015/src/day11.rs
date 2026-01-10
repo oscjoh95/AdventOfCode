@@ -1,7 +1,7 @@
-use crate::utils;
+use utils;
 
 fn read_input() -> Vec<u8> {
-    utils::read_day_lines(11)
+    utils::read_day_lines(env!("CARGO_MANIFEST_DIR"), 11)
         .into_iter()
         .next()
         .unwrap()
@@ -47,21 +47,21 @@ fn increment_pass(pass: &mut [u8]) -> () {
 pub fn run_part1() {
     let mut pass: Vec<u8> = read_input();
 
-    while !check_pass(&pass){
+    while !check_pass(&pass) {
         increment_pass(&mut pass);
     }
     println!("{}", str::from_utf8(&pass).unwrap());
 }
 
-// Same as part 1 but do it twice 
+// Same as part 1 but do it twice
 pub fn run_part2() {
     let mut pass: Vec<u8> = read_input();
 
-    while !check_pass(&pass){
+    while !check_pass(&pass) {
         increment_pass(&mut pass);
     }
     increment_pass(&mut pass);
-    while !check_pass(&pass){
+    while !check_pass(&pass) {
         increment_pass(&mut pass);
     }
     println!("{}", str::from_utf8(&pass).unwrap());
