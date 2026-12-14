@@ -1,0 +1,4 @@
+# name: OfficialExample1
+# expected: 35332647
+[9] [*9] [/2] [1->9] [oct] [bksp]
+---

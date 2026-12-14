@@ -1,0 +1,16 @@
+# name: OfficialExample1
+# expected: 30
+#####
+#####
+#####
+#####
+#####
+---
+# name: OfficialExample2
+# expected: 5
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+---

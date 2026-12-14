@@ -1,0 +1,16 @@
+# name: OfficialExample1
+# expected: 33
+vrvbvg
+---
+# name: OfficialExample2
+# expected: 55
+groovyyoyo
+---
+# name: OfficialExample3
+# expected: 103
+roygbvroygbvroygbv
+---
+# name: OfficialExample4
+# expected: 32
+rybryb
+---

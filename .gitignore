@@ -2,6 +2,7 @@
 input.txt
 .vs
 .vscode
+.idea
 target
 *.lock
 *.vcxproj.user

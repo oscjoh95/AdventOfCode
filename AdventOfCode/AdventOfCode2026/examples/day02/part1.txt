@@ -1,0 +1,16 @@
+# name: OfficialExample1
+# expected: 16
+obbvb
+---
+# name: OfficialExample2
+# expected: 11
+roygbv
+---
+# name: OfficialExample3
+# expected: 30
+vbgyor
+---
+# name: OfficialExample4
+# expected: 35
+vvvvvv
+---
