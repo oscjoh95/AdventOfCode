@@ -1,0 +1,19 @@
+# name: OfficialExample1
+# expected: 6
+1212
+---
+# name: OfficialExample2
+# expected: 0
+1221
+---
+# name: OfficialExample3
+# expected: 4
+123425
+---
+# name: OfficialExample4
+# expected: 12
+123123
+---
+# name: OfficialExample4
+# expected: 4
+12131415

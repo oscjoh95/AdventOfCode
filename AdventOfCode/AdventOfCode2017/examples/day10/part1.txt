@@ -1,0 +1,4 @@
+# name: OfficialExample1
+# expected: 12
+3, 4, 1, 5
+---

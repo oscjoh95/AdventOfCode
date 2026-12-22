@@ -1,0 +1,20 @@
+# name: OfficialExample1
+# expected: 2
+3
+---
+# name: OfficialExample2
+# expected: 0
+1
+---
+# name: OfficialExample3
+# expected: 3
+12
+---
+# name: OfficialExample4
+# expected: 2
+23
+---
+# name: OfficialExample5
+# expected: 31
+1024
+---

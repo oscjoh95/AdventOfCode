@@ -235,6 +235,55 @@ class Day
         }
         return result;
     }
+	std::string stringSubtract(const std::string& s1, const std::string& s2)
+{
+    std::string min = s1, max = s2;
+    bool negative = false;
+
+    // Determine which number is larger
+    if (s1.length() < s2.length() ||
+        (s1.length() == s2.length() && s1 < s2))
+    {
+        max = s2;
+        min = s1;
+        negative = true;
+    }
+
+    int borrow = 0;
+    std::string result = "";
+
+    int i = max.length() - 1;
+    int j = min.length() - 1;
+
+    while (i >= 0)
+    {
+        int digit1 = max[i] - '0';
+        int digit2 = j >= 0 ? min[j] - '0' : 0;
+
+        int diff = digit1 - digit2 - borrow;
+
+        borrow = 0;
+        if (diff < 0)
+        {
+            diff += 10;
+            borrow = 1;
+        }
+
+        result = (char)(diff + '0') + result;
+
+        --i;
+        --j;
+    }
+
+    // Remove leading zeros
+    auto pos = result.find_first_not_of('0');
+    result = pos == std::string::npos ? "0" : result.substr(pos);
+
+    if (negative && result != "0")
+        result = "-" + result;
+
+    return result;
+}
     std::string stringMul(std::string num1, std::string num2)
     {
         int len1 = num1.size();

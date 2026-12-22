@@ -1,0 +1,6 @@
+# name: OfficialExample1
+# expected: 2
+aa bb cc dd ee
+aa bb cc dd aa
+aa bb cc dd aaa
+---
